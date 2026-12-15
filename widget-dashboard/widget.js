@@ -73,7 +73,7 @@ widget = {
     const weekday = cap(formatOf(LOC, { weekday: "long", timeZone: zone }).format(new Date(now)));
     const date = formatOf(LOC, { day: "numeric", month: "long", timeZone: zone }).format(new Date(now));
     // Часы рисует сама iOS (живой текст времени). Города — то же время, сдвинутое на разницу зон.
-    const clock = (font, o = {}) => Text({ date: now, style: "time" }, { font, weight: "regular", color: INK, lineLimit: 1, minScale: 0.6, accentable: true, ...o });
+    const clock = (font, o = {}) => Text({ date: now, style: "time" }, { font, weight: "thin", color: INK, lineLimit: 1, minScale: 0.6, accentable: true, ...o });
     const cityTime = (z, font) => Text({ date: now + diffOf(now, z, zone), style: "time" }, { font, color: INK, lineLimit: 1, fixedSize: true });
     const city = ([c, z], font) => HStack({ spacing: 6, fixedSize: true }, g(c, font, { color: MUTED, fixedSize: true }), cityTime(z, font));
     const unit = "C";

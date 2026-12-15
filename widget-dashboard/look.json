@@ -1,4 +1,4 @@
-{"level": 3, "use": "personal",
+{"level": 3, "use": "personal", "ownLook": true,
  "core": "live time, weekday and date, weather with °C, world clocks MSK DXB MIA, Claude 5-hour session limit reset and weekly limit reset",
  "asked": "minimalism, background flat dark gray #373737 like the attached image, own style",
  "theme": false,
