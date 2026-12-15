@@ -47,7 +47,7 @@ widget = {
     const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + here.latitude.toFixed(2) + "&longitude=" + here.longitude.toFixed(2)
       + "&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=1&timezone=auto&timeformat=unixtime&temperature_unit=celsius");
     if (!r.ok) throw new Error("HTTP " + r.status + " for weather: " + (await r.text()).slice(0, 200));
-    const d = await r.json(), u = c => (ctx.units.temperature === "fahrenheit" ? c * 9 / 5 + 32 : c);
+    const d = await r.json(), u = c => c;   // всегда °C
     ctx.state.w = { temp: u(d.current.temperature_2m), code: d.current.weather_code, day: d.current.is_day === 1, hi: u(d.daily.temperature_2m_max[0]), lo: u(d.daily.temperature_2m_min[0]) };
   },
   actions: {
@@ -76,7 +76,7 @@ widget = {
     const clock = (font, o = {}) => Text({ date: now, style: "time" }, { font, weight: "regular", color: INK, lineLimit: 1, minScale: 0.6, accentable: true, ...o });
     const cityTime = (z, font) => Text({ date: now + diffOf(now, z, zone), style: "time" }, { font, color: INK, lineLimit: 1, fixedSize: true });
     const city = ([c, z], font) => HStack({ spacing: 6, fixedSize: true }, g(c, font, { color: MUTED, fixedSize: true }), cityTime(z, font));
-    const unit = ctx.units.temperature === "fahrenheit" ? "F" : "C";
+    const unit = "C";
     const temp = (font, weight = "semibold") => HStack({ spacing: 6, fixedSize: true }, sky(w, font), t(w ? deg(w.temp) + unit : "—", font, weight));
     const pct = win => Math.round(shareOf(win, now) * 100) + "%";
     const bar = win => Progress({ value: shareOf(win, now), total: 1, tint: levelOf(shareOf(win, now)), height: 4 });
@@ -114,12 +114,13 @@ widget = {
     const limit = (title, value, sub, win, action) => Button({ action }, VStack({ align: "leading", spacing: 6, ...LEFT },
       HStack({ spacing: 8, ...LEFT }, t(title, 15, "semibold"), Spacer({ minLength: 0 }), value), bar(win), g(sub, 13)));
     const sVal = s ? Text({ date: s.to, style: "timer" }, { font: 15, weight: "semibold", color: levelOf(shareOf(s, now)), monospacedDigit: true, fixedSize: true, textAlign: "trailing" }) : t("начать", 15, "semibold", { color: ACCENT });
-    const wVal = wk ? t(pct(wk), 15, "semibold", { color: levelOf(shareOf(wk, now)) }) : t("отметить сброс", 15, "semibold", { color: ACCENT });
+    const left = ms => { const h = Math.max(0, Math.floor(ms / H)); return Math.floor(h / 24) + " дн " + (h % 24) + " ч"; };
+    const wVal = wk ? t(left(wk.to - now), 15, "semibold", { color: levelOf(shareOf(wk, now)) }) : t("отметить сброс", 15, "semibold", { color: ACCENT });
     return VStack({ ...root, align: "leading", spacing: 0 },
       header, Spacer({ minLength: 8 }),
       clock(xl ? 96 : 64, { ...LEFT }),
       cityRow, Spacer({ minLength: 16 }),
-      limit("Сессия · 5 ч", sVal, s ? pct(s) + " · сброс в " + hm(s.to, zone) : "окно не начато", s, "startSession"), Spacer({ minLength: 14 }),
+      limit("Сессия · 5 ч", sVal, s ? "сброс в " + hm(s.to, zone) : "окно не начато", s, "startSession"), Spacer({ minLength: 14 }),
       limit("Неделя", wVal, wk ? "сброс " + dayHm(wk.to, zone) : "время сброса не отмечено", wk, "markWeek"),
       xl ? Spacer({ minLength: 0 }) : null);
   },
