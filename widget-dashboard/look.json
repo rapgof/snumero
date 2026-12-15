@@ -1,0 +1,12 @@
+{"level": 3, "use": "personal",
+ "core": "live time, weekday and date, weather with °C, world clocks MSK DXB MIA, Claude 5-hour session limit reset and weekly limit reset",
+ "asked": "minimalism, background flat dark gray #373737 like the attached image, own style",
+ "theme": false,
+ "build": "weather",
+ "things": ["watch dial", "departure board", "hourglass", "calendar sheet", "thermometer", "progress track"],
+ "ideas": [
+  {"name": "Quiet dial", "body": "huge thin clock numerals on flat #373737, one coral accent", "holds": "clock hero, date line, weather corner, limits as two thin tracks with reset times", "detail": "no boxes, no icons but weather", "own": false, "ground": "#373737 #F2F2F2 #9A9A9A #FF8A7A, dark twin #373737", "type": "default", "rows": "label left, time right, thin bar under", "fit": 5, "calm": true},
+  {"name": "Departure board", "body": "monospaced rows like a board, city codes and times", "holds": "world clocks as board rows, limits as rows with countdown", "detail": "no big clock", "own": false, "ground": "#373737 #FFD27A #EDEDED", "type": "default", "rows": "code, time, delta", "fit": 3, "calm": false},
+  {"name": "Two hourglasses", "body": "two vertical sand gauges for session and week", "holds": "gauges hold time left to reset", "detail": "world clocks small", "own": false, "ground": "#373737 #E8C99B #FFFFFF", "type": "rounded", "rows": "gauge with caption", "fit": 3, "calm": false},
+  {"name": "Calendar sheet", "body": "torn-off sheet with day number, weather stamp", "holds": "day number hero, time below", "detail": "limits as footnotes", "own": false, "ground": "#373737 #FFFFFF #FF6B5B", "type": "default", "rows": "footnote lines", "fit": 2, "calm": false}
+ ]}
